@@ -1,0 +1,25 @@
+{
+  "name": "coaching-with-percy-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:ui": "playwright test",
+    "test:ui:smoke": "playwright test tests/ui/smoke.spec.ts --project=chromium",
+    "test:ui:all": "playwright test",
+    "test:ui:chromium": "playwright test --project=chromium --project=mobile-chrome",
+    "test:ui:safari": "playwright test --project=webkit --project=mobile-safari",
+    "test:ui:firefox": "playwright test --project=firefox",
+    "test:ui:headed": "playwright test --headed",
+    "test:ui:debug": "playwright test --debug",
+    "test:ui:report": "playwright show-report",
+    "test:ui:install": "playwright install",
+    "test:ui:install:all": "playwright install chromium firefox webkit",
+    "test:ui:serve": "serve -l 4173 .",
+    "test:ui:codegen": "playwright codegen --target=playwright-test http://127.0.0.1:4173",
+    "test:ui:codegen:mobile": "playwright codegen --target=playwright-test --device='iPhone 13' http://127.0.0.1:4173"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "serve": "^14.2.5"
+  }
+}

@@ -1,0 +1,8 @@
+A new contact form submission was received:
+
+Name: Sample Client
+Email: sample.client@example.com
+Area: executive
+
+Message:
+I would like to explore executive coaching support for decision-making clarity and leadership presence in a high-pressure environment.

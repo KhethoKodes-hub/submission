@@ -1,0 +1,65 @@
+name: SonarQube Analysis
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'tests/ui/**'
+      - 'script.js'
+      - 'sonar-project.properties'
+      - '.github/workflows/sonarqube.yml'
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'backend/**'
+      - 'tests/ui/**'
+      - 'script.js'
+      - 'sonar-project.properties'
+      - '.github/workflows/sonarqube.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  sonarqube:
+    name: SonarQube Scan (soft gate)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Generate coverage for Sonar
+        working-directory: backend
+        run: npm run test:coverage:sonar
+
+      - name: Skip scan when Sonar secrets are not configured
+        if: ${{ secrets.SONAR_HOST_URL == '' || secrets.SONAR_TOKEN == '' }}
+        run: echo "SonarQube scan skipped. Configure SONAR_HOST_URL and SONAR_TOKEN secrets to enable analysis."
+
+      - name: Run SonarQube scan
+        if: ${{ secrets.SONAR_HOST_URL != '' && secrets.SONAR_TOKEN != '' }}
+        continue-on-error: true
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

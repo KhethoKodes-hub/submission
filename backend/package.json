@@ -1,0 +1,54 @@
+{
+  "name": "coaching-with-percy-api",
+  "version": "1.0.0",
+  "description": "NestJS API for secure contact form handling",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "start:dev": "ts-node-dev --respawn --transpile-only src/main.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:coverage:sonar": "vitest run --coverage --coverage.reporter=lcov --coverage.reporter=text",
+    "typecheck": "tsc --noEmit",
+    "preview:emails": "ts-node src/scripts/preview-emails.ts"
+  },
+  "keywords": [],
+  "author": "Khetho Mngomezulu",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.27",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.1.27",
+    "@nestjs/platform-express": "^11.1.27",
+    "@nestjs/throttler": "^6.5.0",
+    "axios": "^1.18.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "dotenv": "^17.4.2",
+    "helmet": "^8.2.0",
+    "mjml": "^5.3.0",
+    "nodemailer": "^9.0.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "overrides": {
+    "multer": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/mjml": "^5.0.0",
+    "@types/node": "^25.9.3",
+    "@types/nodemailer": "^8.0.1",
+    "@vitest/coverage-v8": "^4.1.9",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
